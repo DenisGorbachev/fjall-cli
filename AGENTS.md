@@ -1481,6 +1481,10 @@ quiet = true
 if_missing = "error"
 env = "exec"
 
+[profiles.prod]
+
+[profiles.test]
+
 [providers]
 keychain = { type = "keychain", service = "rust-public-cli-template" }
 pass = { type = "password-store", prefix = "rust-public-cli-template/" }
