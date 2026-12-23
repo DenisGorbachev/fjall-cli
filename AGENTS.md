@@ -1957,7 +1957,7 @@ thiserror = "2.0.21"
 tokio = { version = "1.39.2", features = ["macros", "fs", "net", "rt", "rt-multi-thread"] }
 
 [dev-dependencies]
-tempdir = "0.3.7"
+tempfile = "3.27.0"
 xshell = "0.3.0-pre.2"
 ```
 

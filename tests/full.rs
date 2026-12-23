@@ -2,7 +2,7 @@ use errgonomic::{handle, handle_bool, handle_opt};
 use std::io::Error as IoError;
 use std::num::ParseIntError;
 use std::string::FromUtf8Error;
-use tempdir::TempDir;
+use tempfile::TempDir;
 use thiserror::Error;
 use xshell::{Shell, cmd};
 
@@ -10,7 +10,7 @@ use xshell::{Shell, cmd};
 fn full_cli_flow() -> Result<(), FullCliFlowError> {
     use FullCliFlowError::*;
     let bin = env!("CARGO_BIN_EXE_fjall");
-    let temp_dir = handle!(TempDir::new("fjall_cli"), TempDirNewFailed);
+    let temp_dir = handle!(TempDir::with_prefix("fjall_cli"), TempDirWithPrefixFailed);
     let db_path = temp_dir.path();
     let sh = handle!(Shell::new(), ShellNewFailed);
     let sh = sh.with_var("FJALL_DB", db_path);
@@ -96,7 +96,7 @@ pub enum FullCliFlowError {
     ShellNewFailed { source: xshell::Error },
 
     #[error("failed to create temp dir")]
-    TempDirNewFailed { source: IoError },
+    TempDirWithPrefixFailed { source: IoError },
 
     #[error("failed to run insert command")]
     InsertRunFailed { source: xshell::Error },
